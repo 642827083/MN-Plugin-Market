@@ -1,0 +1,8 @@
+node_modules/
+src/web-dist/
+src/icon.png
+src/icon-update.png
+*.mnaddon
+AGENTS.md
+*社区介绍*.md
+artifacts/

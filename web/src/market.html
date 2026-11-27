@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no">
+  <title>MN Plugin Market</title>
+  <style>/* MNPM_STYLE */</style>
+</head>
+<body>
+  <div id="mnpm-app" class="mnpm-shell">
+    <header class="mnpm-topbar">
+      <div class="mnpm-tabs-wrap">
+        <nav class="mnpm-tabs" role="tablist" aria-label="插件市场导航">
+          <span id="mnpm-tab-slider" class="mnpm-tab-slider" aria-hidden="true"></span>
+          <button id="tab-installed" type="button" role="tab" aria-selected="true" data-tab="installed">
+            已安装 <span id="badge-installed-updates" class="mnpm-pill-badge" hidden>0</span>
+          </button>
+          <button id="tab-repos" type="button" role="tab" aria-selected="false" data-tab="repos">GitHub 追踪</button>
+          <button id="tab-catalog" type="button" role="tab" aria-selected="false" data-tab="catalog">插件目录</button>
+          <button id="tab-settings" type="button" role="tab" aria-selected="false" data-tab="settings">设置与备份</button>
+        </nav>
+      </div>
+      <div class="mnpm-top-actions">
+        <button id="btn-check-updates" type="button" class="mnpm-btn mnpm-btn-secondary">检查更新</button>
+        <button id="btn-update-all" type="button" class="mnpm-btn mnpm-btn-primary" hidden>全部更新</button>
+      </div>
+    </header>
+
+    <div id="mnpm-banner" class="mnpm-banner" role="status" aria-live="polite" hidden></div>
+
+    <main class="mnpm-main">
+      <!-- 已安装插件页 -->
+      <section id="page-installed" class="mnpm-page" role="tabpanel">
+        <div class="mnpm-toolbar mnpm-installed-toolbar">
+          <input id="installed-search" class="mnpm-input" type="search" placeholder="搜索已安装插件名称、ID、作者或备注...">
+          <select id="installed-group-filter" class="mnpm-select" aria-label="按分组筛选">
+            <option value="">全部分组</option>
+          </select>
+          <div class="mnpm-toolbar-actions">
+            <button id="btn-batch-bind" type="button" class="mnpm-btn mnpm-btn-secondary">批量绑定 GitHub</button>
+            <button id="btn-new-group" type="button" class="mnpm-btn mnpm-btn-ghost">+ 分组</button>
+          </div>
+        </div>
+        <div class="mnpm-filter-chips" id="installed-status-chips" role="group" aria-label="状态筛选">
+          <button type="button" class="mnpm-chip active" data-filter="all">全部</button>
+          <button type="button" class="mnpm-chip" data-filter="updatable">可更新</button>
+          <button type="button" class="mnpm-chip" data-filter="pending">待重启</button>
+          <button type="button" class="mnpm-chip" data-filter="disabled">已停用</button>
+          <button type="button" class="mnpm-chip" data-filter="unbound">未绑仓库</button>
+        </div>
+        <div id="installed-list" class="mnpm-grid"></div>
+      </section>
+
+      <!-- GitHub 仓库直接追踪页 -->
+      <section id="page-repos" class="mnpm-page" role="tabpanel" hidden>
+        <form id="add-repo-form" class="mnpm-card mnpm-add-box" autocomplete="off">
+          <div class="mnpm-add-row">
+            <input id="add-repo-input" class="mnpm-input" type="text" placeholder="输入 GitHub 仓库（如 owner/repo 或 https://github.com/owner/repo）" required>
+            <select id="add-repo-channel" class="mnpm-select" aria-label="发布通道">
+              <option value="stable">正式版 (Stable)</option>
+              <option value="prerelease">测试版 (Pre-release)</option>
+            </select>
+            <button id="add-repo-submit" type="submit" class="mnpm-btn mnpm-btn-primary">添加并追踪</button>
+          </div>
+          <div class="mnpm-add-subbar">
+            <p class="mnpm-help">输入仓库地址即可追踪新版本。</p>
+            <div class="mnpm-row-actions">
+              <button id="btn-export-catalog-repos" type="button" class="mnpm-btn mnpm-btn-ghost mnpm-btn-sm">生成索引 plugins.json</button>
+            </div>
+          </div>
+        </form>
+        <div class="mnpm-toolbar">
+          <input id="repos-search" class="mnpm-input" type="search" placeholder="搜索已追踪的 GitHub 仓库...">
+          <label class="mnpm-check-inline">
+            <input id="repos-fav-only" type="checkbox"> 仅看收藏
+          </label>
+        </div>
+        <div id="repos-list" class="mnpm-grid"></div>
+      </section>
+
+      <!-- 远程索引源插件目录页 -->
+      <section id="page-catalog" class="mnpm-page" role="tabpanel" hidden>
+        <form id="add-source-form" class="mnpm-card mnpm-add-box" autocomplete="off">
+          <div class="mnpm-add-row">
+            <input id="add-source-url" class="mnpm-input" type="url" placeholder="订阅远程插件索引 JSON（如 https://.../plugins.json）" required>
+            <input id="add-source-name" class="mnpm-input mnpm-input-sm" type="text" placeholder="源名称（可选）">
+            <button id="add-source-submit" type="submit" class="mnpm-btn mnpm-btn-primary">订阅索引源</button>
+            <button id="btn-import-catalog" type="button" class="mnpm-btn mnpm-btn-secondary">从文件导入</button>
+            <input id="catalog-file-input" type="file" accept=".json,application/json" hidden>
+          </div>
+          <div class="mnpm-add-subbar">
+            <button id="btn-subscribe-community" type="button" class="mnpm-btn mnpm-btn-secondary" data-action="subscribe-community" hidden>一键订阅乔木Joe的插件目录</button>
+            <div id="source-list" class="mnpm-source-tags"></div>
+            <button id="btn-export-catalog-source" type="button" class="mnpm-btn mnpm-btn-ghost mnpm-btn-sm">生成索引 plugins.json</button>
+          </div>
+        </form>
+        <div class="mnpm-toolbar">
+          <input id="catalog-search" class="mnpm-input" type="search" placeholder="搜索目录插件名称、作者、标签或简介...">
+          <select id="catalog-sort" class="mnpm-select" aria-label="排序方式">
+            <option value="default">默认排序</option>
+            <option value="stars">按 Star 数</option>
+            <option value="name">按名称</option>
+          </select>
+          <label class="mnpm-check-inline">
+            <input id="catalog-fav-only" type="checkbox"> 仅看收藏
+          </label>
+        </div>
+        <div id="catalog-tags" class="mnpm-filter-chips"></div>
+        <div id="catalog-list" class="mnpm-grid"></div>
+      </section>
+
+      <!-- 设置、网络容错、备份与诊断页 -->
+      <section id="page-settings" class="mnpm-page" role="tabpanel" hidden>
+        <div class="mnpm-settings-grid">
+          <div class="mnpm-card">
+            <h3>更新与通道设置</h3>
+            <label class="mnpm-field">
+              <span>自动检查更新频率</span>
+              <select id="setting-check-interval" class="mnpm-select">
+                <option value="startup">每次启动时静默检查</option>
+                <option value="6h">每 6 小时</option>
+                <option value="24h">每 24 小时</option>
+                <option value="7d">每 7 天</option>
+                <option value="off">关闭自动检查（仅手动）</option>
+              </select>
+            </label>
+            <label class="mnpm-toggle-row">
+              <span>默认包含 Pre-release 测试版本</span>
+              <input id="setting-prerelease-default" type="checkbox" role="switch">
+            </label>
+          </div>
+
+          <div class="mnpm-card">
+            <h3>GitHub 网络与加速</h3>
+            <label class="mnpm-field">
+              <span>GitHub Personal Access Token（可选，用于突破 60 次/小时限制或访问私有仓库）</span>
+              <input id="setting-github-token" class="mnpm-input" type="password" placeholder="输入新 Token（留空保持不变；输入空格或点清空可清除）" autocomplete="off">
+            </label>
+            <div class="mnpm-row-actions">
+              <span id="setting-token-status" class="mnpm-muted">未配置 Token</span>
+              <button id="btn-clear-token" type="button" class="mnpm-btn mnpm-btn-ghost">清除 Token</button>
+            </div>
+            <label class="mnpm-field">
+              <span>下载与 Raw 内容线路策略（带 Token 的 API 请求始终直连 GitHub）</span>
+              <select id="setting-proxy-mode" class="mnpm-select">
+                <option value="auto">自动容错（直连 + 镜像兜底）</option>
+                <option value="direct">仅直连 GitHub</option>
+                <option value="custom">优先自定义 HTTPS 代理</option>
+              </select>
+            </label>
+            <label class="mnpm-field">
+              <span>自定义 HTTPS 加速前缀（可选）</span>
+              <input id="setting-proxy-prefix" class="mnpm-input" type="url" placeholder="例如 https://ghfast.top/">
+            </label>
+            <div class="mnpm-row-actions">
+              <button id="btn-save-settings" type="button" class="mnpm-btn mnpm-btn-primary">保存设置</button>
+            </div>
+          </div>
+
+          <div class="mnpm-card">
+            <h3>配置备份与恢复（合并模式）</h3>
+            <p class="mnpm-help">导出包含订阅源、追踪的 GitHub 仓库、绑定关系、收藏、分组与个人备注，不包含 GitHub Token。</p>
+            <div class="mnpm-row-actions">
+              <button id="btn-export-backup" type="button" class="mnpm-btn mnpm-btn-secondary">生成备份 JSON</button>
+              <button id="btn-import-backup-file" type="button" class="mnpm-btn mnpm-btn-secondary">从文件导入并合并</button>
+              <input id="backup-file-input" type="file" accept=".json,application/json" hidden>
+            </div>
+            <textarea id="backup-json-box" class="mnpm-textarea" rows="4" placeholder="导出后的备份 JSON 会显示在此处；也可直接粘贴备份内容后点击“导入文本”"></textarea>
+            <div class="mnpm-row-actions">
+              <button id="btn-copy-backup" type="button" class="mnpm-btn mnpm-btn-ghost">复制备份文本</button>
+              <button id="btn-import-backup-text" type="button" class="mnpm-btn mnpm-btn-primary">导入文本并合并</button>
+            </div>
+          </div>
+
+          <div class="mnpm-card">
+            <h3>维护与脱敏诊断</h3>
+            <div class="mnpm-row-actions">
+              <button id="btn-cleanup-temp" type="button" class="mnpm-btn mnpm-btn-secondary">清理临时残留</button>
+              <button id="btn-export-logs" type="button" class="mnpm-btn mnpm-btn-secondary">查看并复制日志</button>
+            </div>
+            <pre id="diagnostic-log-box" class="mnpm-log-box" hidden></pre>
+          </div>
+
+          <div class="mnpm-card mnpm-about-card">
+            <div class="mnpm-about-head">
+              <div class="mnpm-about-icon" aria-hidden="true"><!-- MNPM_ABOUT_ICON --></div>
+              <div>
+                <h3>__MNPM_ABOUT_NAME__</h3>
+                <p class="mnpm-muted">版本 v__MNPM_ABOUT_VERSION__ · 作者 __MNPM_ABOUT_AUTHOR__</p>
+                <p class="mnpm-muted">插件 ID：<code>__MNPM_ABOUT_ID__</code></p>
+                <p id="about-env-info" class="mnpm-muted"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 插件详情弹窗 -->
+    <div id="mnpm-modal" class="mnpm-modal-backdrop" hidden>
+      <div class="mnpm-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="mnpm-modal-header">
+          <div>
+            <h2 id="modal-title">插件详情</h2>
+            <p id="modal-subtitle" class="mnpm-muted"></p>
+          </div>
+          <button id="modal-close" type="button" class="mnpm-btn mnpm-btn-ghost">关闭</button>
+        </div>
+        <div class="mnpm-modal-tabs">
+          <button type="button" class="mnpm-chip active" data-modal-tab="releases">版本与更新日志</button>
+          <button type="button" class="mnpm-chip" data-modal-tab="readme">README 说明</button>
+          <button type="button" class="mnpm-chip" data-modal-tab="manage">绑定、分组与备注</button>
+        </div>
+        <div id="modal-body" class="mnpm-modal-body"></div>
+        <div id="modal-footer" class="mnpm-modal-footer" hidden>
+          <span id="modal-feedback" class="mnpm-muted" role="status" aria-live="polite"></span>
+          <button type="button" id="btn-copy-catalog-json" class="mnpm-btn mnpm-btn-secondary" hidden>复制 JSON</button>
+          <button type="button" id="btn-save-catalog" class="mnpm-btn mnpm-btn-primary" hidden>保存 plugins.json</button>
+          <button type="button" id="btn-apply-bindings" class="mnpm-btn mnpm-btn-primary" hidden>绑定所选</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 轻量输入弹窗（替代浏览器原生 prompt/confirm） -->
+    <div id="mnpm-dialog" class="mnpm-modal-backdrop" hidden>
+      <div class="mnpm-dialog" role="alertdialog" aria-modal="true">
+        <h3 id="dialog-title">确认操作</h3>
+        <p id="dialog-message" class="mnpm-help"></p>
+        <input id="dialog-input" class="mnpm-input" type="text" hidden>
+        <div class="mnpm-row-actions mnpm-dialog-actions">
+          <button id="dialog-cancel" type="button" class="mnpm-btn mnpm-btn-secondary">取消</button>
+          <button id="dialog-confirm" type="button" class="mnpm-btn mnpm-btn-primary">确定</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.__MNPM_TOKEN__ = "__MNPM_TOKEN_VALUE__";
+    /* MNPM_APP */
+  </script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "addonid": "cn.marginnote.mn-plugin-market",
+  "title": "MN Plugin Market",
+  "author": "乔木Joe",
+  "version": "1.0.0",
+  "repository": "642827083/MN-Plugin-Market",
+  "marginnote_version_min": "4.4.5",
+  "cert_key": ""
+}

@@ -1,0 +1,20 @@
+{
+  "name": "mn-plugin-market",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "MarginNote 插件市场 — 支持自动追踪 GitHub Releases、下载校验替换、历史版本回滚与更新提醒",
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "test": "node --test test/*.test.mjs",
+    "build": "node scripts/build.mjs",
+    "build:release": "node scripts/build.mjs --release"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "2.6.2",
+    "esbuild": "0.25.12",
+    "fflate": "0.8.3",
+    "jsdom": "26.1.0",
+    "marked": "15.0.12"
+  }
+}
