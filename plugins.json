@@ -10,7 +10,11 @@
       "summary": "[object NSNull]",
       "repo": "642827083/AI-Bridge",
       "version": "1.0.5",
-      "marginnote_version_min": "4.5.0"
+      "marginnote_version_min": "4.5.0",
+      "tags": [
+        "AI",
+        "卡片"
+      ]
     },
     {
       "id": "marginnote.extension.mn4-answer-matcher",
@@ -20,7 +24,12 @@
       "repo": "sinner7620/CardLink",
       "version": "2.4.8",
       "marginnote_version_min": "4.0.0",
-      "stars": 2
+      "stars": 2,
+      "tags": [
+        "刷题",
+        "卡片",
+        "错题复习"
+      ]
     },
     {
       "id": "cn.marginnote.daguanyuan-bridge",
@@ -29,7 +38,12 @@
       "summary": "[object NSNull]",
       "repo": "642827083/Daguanyuan-Bridge",
       "version": "1.2.6",
-      "marginnote_version_min": "4.4.5"
+      "marginnote_version_min": "4.4.5",
+      "tags": [
+        "刷题",
+        "题库导入",
+        "导航"
+      ]
     },
     {
       "id": "cn.marginnote.focus-next",
@@ -38,7 +52,11 @@
       "summary": "[object NSNull]",
       "repo": "642827083/Focus-Switch",
       "version": "1.1.4",
-      "marginnote_version_min": "4.4.5"
+      "marginnote_version_min": "4.4.5",
+      "tags": [
+        "导航",
+        "卡片"
+      ]
     },
     {
       "id": "cn.marginnote.ink-to-card",
@@ -47,7 +65,11 @@
       "summary": "[object NSNull]",
       "repo": "642827083/Ink-To-Card",
       "version": "1.0.9",
-      "marginnote_version_min": "4.2.3"
+      "marginnote_version_min": "4.2.3",
+      "tags": [
+        "手写",
+        "卡片"
+      ]
     },
     {
       "id": "cn.marginnote.jifengjincao-bridge",
@@ -56,7 +78,11 @@
       "summary": "[object NSNull]",
       "repo": "642827083/Jifengjincao-Bridge",
       "version": "1.0.5",
-      "marginnote_version_min": "4.4.5"
+      "marginnote_version_min": "4.4.5",
+      "tags": [
+        "刷题",
+        "题库导入"
+      ]
     },
     {
       "id": "cn.marginnote.mn-pet",
@@ -65,7 +91,11 @@
       "summary": "[object NSNull]",
       "repo": "642827083/MN-Pet",
       "version": "1.0.3",
-      "marginnote_version_min": "4.5.0"
+      "marginnote_version_min": "4.5.0",
+      "tags": [
+        "桌宠",
+        "专注计时"
+      ]
     },
     {
       "id": "cn.marginnote.momo-vocabulary-import",
@@ -74,7 +104,12 @@
       "summary": "将 MarginNote 脑图卡片中的单词和例句批量导入墨墨背单词",
       "repo": "642827083/MoMo-Bridge",
       "version": "2.4.9",
-      "marginnote_version_min": "4.2.3"
+      "marginnote_version_min": "4.2.3",
+      "tags": [
+        "英语",
+        "背单词",
+        "卡片"
+      ]
     }
   ]
 }
